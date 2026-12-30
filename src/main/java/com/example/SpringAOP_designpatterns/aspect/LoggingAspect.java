@@ -56,14 +56,18 @@ public class LoggingAspect {
     public Object logAroundMethod(ProceedingJoinPoint joinPoint) throws Throwable {
         System.out.println("log around called before target");
 
+        //modifing arguments
+        Object[] arr = joinPoint.getArgs();
+        arr[1] = "FULLY TEMP DATA";
+
         try {
-            Object student = joinPoint.proceed();
+            Object student = joinPoint.proceed(arr);
             return student;
         } catch (Throwable e) {
             throw e;
         } finally {
             System.out.println("log around called after target");
-
         }
+
     }
 } 

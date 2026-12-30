@@ -19,7 +19,7 @@ public class StudentController {
 
     @PostMapping
     public ResponseEntity<Student> createStudent(@RequestBody Student student){
-        Student s = studentService.createStudent(student);
+        Student s = studentService.createStudent(student, "temp data");
         return ResponseEntity.ok(s);
     }
 }

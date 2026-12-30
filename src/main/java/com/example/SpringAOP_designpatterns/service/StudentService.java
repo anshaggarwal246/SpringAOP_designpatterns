@@ -5,8 +5,9 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class StudentService {
-    public Student createStudent(Student student){
-        System.out.println("student saved");
+    public Student createStudent(Student student, String temp){
+        System.out.println("student saved + data received -> " + temp);
+
         return student;
 //        throw new RuntimeException("error occured");
     }
