@@ -30,8 +30,15 @@ public class LoggingAspect {
     }
 
     @AfterThrowing(
-            value = "execution(* com.example.SpringAOP_designpatterns.service.StudentService.createStudent(..))")
-    public void logAfterThrowingMethod(JoinPoint joinPoint){
+            value = "execution(* com.example.SpringAOP_designpatterns.service.StudentService.createStudent(..))",
+            throwing = "exception"
+    )
+    public void logAfterThrowingMethod(JoinPoint joinPoint, Throwable exception){
+//       but we cant catch the exception cuz without try we cant
+
         System.out.println("after throwing method called");
+        System.out.println("exception type: "+ exception.getClass().getName() + " msg: " + exception.getMessage());
     }
+
+    
 } 
