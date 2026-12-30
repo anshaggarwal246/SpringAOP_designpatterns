@@ -1,5 +1,6 @@
 package com.example.SpringAOP_designpatterns.aspect;
 
+import com.example.SpringAOP_designpatterns.dto.Student;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.After;
 import org.aspectj.lang.annotation.AfterReturning;
@@ -21,10 +22,14 @@ public class LoggingAspect {
 
     //in case of exception it will not be called
     @AfterReturning(
-            value = "execution(String com.example.SpringAOP_designpatterns.service.StudentService.createStudent())",
+            value = "execution(* com.example.SpringAOP_designpatterns.service.StudentService.createStudent(..))",
             returning = "result")
-    public void logAfterReturningMethod(JoinPoint joinPoint, String result){
+    public void logAfterReturningMethod(JoinPoint joinPoint, Student result){
         System.out.println("After retruning called with output +" + result);
 
+        //obj got modified cuz it was mutable and strings aret
+        result.setName("temp");
+        result.setAge(1000);
     }
+    
 } 
