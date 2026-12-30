@@ -53,12 +53,17 @@ public class LoggingAspect {
     @Around(
             value = "execution(* com.example.SpringAOP_designpatterns.service.StudentService.createStudent(..))"
     )
-    public Student logAroundMethod(ProceedingJoinPoint joinPoint) throws Throwable {
+    public Object logAroundMethod(ProceedingJoinPoint joinPoint) throws Throwable {
         System.out.println("log around called before target");
 
-        Student student = (Student)joinPoint.proceed();
+        try {
+            Object student = joinPoint.proceed();
+            return student;
+        } catch (Throwable e) {
+            throw e;
+        } finally {
+            System.out.println("log around called after target");
 
-        System.out.println("log around called after target");
-        return student;
+        }
     }
 } 
