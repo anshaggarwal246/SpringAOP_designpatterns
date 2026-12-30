@@ -1,11 +1,12 @@
 package com.example.SpringAOP_designpatterns.service;
 
+import com.example.SpringAOP_designpatterns.dto.Student;
 import org.springframework.stereotype.Service;
 
 @Service
 public class StudentService {
-    public String createStudent(){
+    public Student createStudent(Student student){
         System.out.println("student saved");
-        return "done";
+        return student;
     }
 }

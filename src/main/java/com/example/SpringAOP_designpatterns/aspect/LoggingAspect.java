@@ -19,8 +19,12 @@ public class LoggingAspect {
         System.out.println("student will get saved");
     }
 
-    @AfterReturning("execution(String com.example.SpringAOP_designpatterns.service.StudentService.createStudent())")
-    public void logAfterReturningMethod(JoinPoint joinPoint){
-        System.out.println("After retruning called");
+    //in case of exception it will not be called
+    @AfterReturning(
+            value = "execution(String com.example.SpringAOP_designpatterns.service.StudentService.createStudent())",
+            returning = "result")
+    public void logAfterReturningMethod(JoinPoint joinPoint, String result){
+        System.out.println("After retruning called with output +" + result);
+
     }
 } 

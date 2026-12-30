@@ -1,8 +1,10 @@
 package com.example.SpringAOP_designpatterns.controller;
 
+import com.example.SpringAOP_designpatterns.dto.Student;
 import com.example.SpringAOP_designpatterns.service.StudentService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -16,8 +18,8 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<String> createStudent(){
-        String s = studentService.createStudent();
+    public ResponseEntity<Student> createStudent(@RequestBody Student student){
+        Student s = studentService.createStudent(student);
         return ResponseEntity.ok(s);
     }
 }
