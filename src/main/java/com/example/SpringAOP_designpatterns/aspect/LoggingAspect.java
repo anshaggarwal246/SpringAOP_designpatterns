@@ -2,6 +2,7 @@ package com.example.SpringAOP_designpatterns.aspect;
 
 import com.example.SpringAOP_designpatterns.dto.Student;
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.*;
 import org.springframework.stereotype.Component;
 
@@ -10,7 +11,7 @@ import org.springframework.stereotype.Component;
 public class LoggingAspect {
 
     @Before("execution(* com.example.SpringAOP_designpatterns.service.StudentService.createStudent(..))")
-    public void logBeforeMethod(JoinPoint joinPoint){
+    public void logBeforeMethod(JoinPoint joinPoint) {
 
         //we cant modify the srgs here but we can do in AOURND
         Object[] arr = joinPoint.getArgs();
@@ -21,7 +22,7 @@ public class LoggingAspect {
     @AfterReturning(
             value = "execution(* com.example.SpringAOP_designpatterns.service.StudentService.createStudent(..))",
             returning = "result")
-    public void logAfterReturningMethod(JoinPoint joinPoint, Student result){
+    public void logAfterReturningMethod(JoinPoint joinPoint, Student result) {
         System.out.println("After retruning called with output +" + result.getName());
 
         //obj got modified cuz it was mutable and strings aret
@@ -33,18 +34,31 @@ public class LoggingAspect {
             value = "execution(* com.example.SpringAOP_designpatterns.service.StudentService.createStudent(..))",
             throwing = "exception"
     )
-    public void logAfterThrowingMethod(JoinPoint joinPoint, Throwable exception){
+    public void logAfterThrowingMethod(JoinPoint joinPoint, Throwable exception) {
 //       but we cant catch the exception cuz without try we cant
 
         System.out.println("after throwing method called");
-        System.out.println("exception type: "+ exception.getClass().getName() + " msg: " + exception.getMessage());
+        System.out.println("exception type: " + exception.getClass().getName() + " msg: " + exception.getMessage());
     }
 
     //always will be called not matter exception ot not
     @After(
             value = "execution(* com.example.SpringAOP_designpatterns.service.StudentService.createStudent(..))"
     )
-    public void logAfterMethod(JoinPoint joinPoint){
+    public void logAfterMethod(JoinPoint joinPoint) {
         System.out.println("log after called");
+    }
+
+
+    @Around(
+            value = "execution(* com.example.SpringAOP_designpatterns.service.StudentService.createStudent(..))"
+    )
+    public Student logAroundMethod(ProceedingJoinPoint joinPoint) throws Throwable {
+        System.out.println("log around called before target");
+
+        Student student = (Student)joinPoint.proceed();
+
+        System.out.println("log around called after target");
+        return student;
     }
 } 
