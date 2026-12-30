@@ -40,5 +40,11 @@ public class LoggingAspect {
         System.out.println("exception type: "+ exception.getClass().getName() + " msg: " + exception.getMessage());
     }
 
-    
+    //always will be called not matter exception ot not
+    @After(
+            value = "execution(* com.example.SpringAOP_designpatterns.service.StudentService.createStudent(..))"
+    )
+    public void logAfterMethod(JoinPoint joinPoint){
+        System.out.println("log after called");
+    }
 } 

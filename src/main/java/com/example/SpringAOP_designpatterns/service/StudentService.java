@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 public class StudentService {
     public Student createStudent(Student student){
         System.out.println("student saved");
-//        return student;
-        throw new RuntimeException("error occured");
+        return student;
+//        throw new RuntimeException("error occured");
     }
 }
